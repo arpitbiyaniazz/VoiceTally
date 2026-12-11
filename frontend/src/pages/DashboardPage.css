@@ -52,10 +52,11 @@
 
 .hero-stat-value {
   font-family: var(--font-mono);
-  font-size: var(--text-4xl);
+  font-size: clamp(2rem, 9vw, var(--text-4xl));
   font-weight: 800;
   color: var(--color-text-primary);
   letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 
 .hero-stat-meta {
@@ -332,5 +333,43 @@
   .hero-voice-shortcut {
     width: 100%;
     max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-header-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .dashboard-header-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .dashboard-hero-banner {
+    padding: var(--space-lg);
+    gap: var(--space-md);
+  }
+
+  .hero-voice-shortcut {
+    padding: var(--space-md);
+  }
+
+  .quick-actions-grid,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-action-card {
+    padding: var(--space-md);
+  }
+
+  .accounts-controls {
+    width: 100%;
+  }
+
+  .accounts-controls .search-input {
+    width: 100%;
+    min-width: 0;
   }
 }

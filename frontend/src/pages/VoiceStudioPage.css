@@ -124,7 +124,12 @@
 
 @media (max-width: 1080px) {
   .voice-studio-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .voice-studio-cockpit,
+  .voice-studio-feed {
+    min-width: 0;
   }
 }
 
@@ -437,6 +442,58 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .voice-studio-feed {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .voice-studio-title {
+    font-size: 1.5rem;
+  }
+
+  .voice-studio-header-actions {
+    width: 100%;
+  }
+
+  .voice-audio-toggle-btn {
+    max-width: 100%;
+    font-size: 0.78rem;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .voice-cockpit-hero {
+    padding: var(--space-lg);
+  }
+
+  .voice-cockpit-title {
+    font-size: 1.15rem;
+  }
+
+  .voice-cockpit-input-field {
+    min-width: 0;
+  }
+
+  .voice-cockpit-exec-btn {
+    padding: 0 14px;
+  }
+
+  .voice-prompts-card,
+  .voice-studio-feed {
+    padding: var(--space-md);
+  }
+
+  .voice-feed-list {
+    max-height: none;
+  }
+
+  .voice-feed-item-top {
+    flex-wrap: wrap;
+  }
 }
 
 .voice-feed-title {

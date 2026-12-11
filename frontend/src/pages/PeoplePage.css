@@ -63,3 +63,26 @@
   padding: 48px 24px;
   background: transparent;
 }
+
+@media (max-width: 600px) {
+  .people-page .accounts-controls {
+    width: 100%;
+  }
+
+  .people-page .search-input {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+    max-width: none !important;
+  }
+
+  .people-page .filter-pill-group {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .people-page .filter-pill {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}

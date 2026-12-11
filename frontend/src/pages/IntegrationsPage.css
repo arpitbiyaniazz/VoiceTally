@@ -1,7 +1,7 @@
 /* ─── Integrations & Voice Companion Studio Styling ─────────────────── */
 
 .integrations-page {
-  padding-bottom: 80px;
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + var(--space-lg));
 }
 
 .integrations-header-controls {
@@ -93,7 +93,69 @@
 
 @media (max-width: 1080px) {
   .integrations-main-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .integrations-channels-col,
+  .simulator-col {
+    min-width: 0;
+  }
+
+  /* Keep the phone preview in normal flow on smaller screens */
+  .simulator-col {
+    position: static;
+    top: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .pairing-code-banner {
+    padding: var(--space-md);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pairing-code-display {
+    justify-content: space-between;
+    padding: 8px 12px;
+  }
+
+  .pairing-code-text {
+    font-size: 1.25rem;
+    letter-spacing: 0.1em;
+  }
+
+  .integration-card {
+    padding: var(--space-md);
+  }
+
+  .input-with-label {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .phone-simulator-frame {
+    border-radius: 32px;
+    padding: 8px;
+  }
+
+  .phone-screen {
+    border-radius: 26px;
+    height: 560px;
+  }
+
+  .webhook-label {
+    min-width: 0;
+  }
+
+  .webhooks-drawer {
+    padding: var(--space-md);
+  }
+
+  .toast-notification {
+    top: calc(var(--topbar-height) + env(safe-area-inset-top) + var(--space-sm));
+    left: var(--space-md);
+    right: var(--space-md);
   }
 }
 

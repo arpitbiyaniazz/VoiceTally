@@ -8,7 +8,7 @@ import {
   ConflictError,
   ValidationError,
 } from '../../../core/errors/index.js';
-import type { User, Session } from '@prisma/client';
+import type { User } from '@prisma/client';
 
 const BCRYPT_ROUNDS = 12;
 

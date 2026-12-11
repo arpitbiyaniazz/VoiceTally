@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request } from 'express';
 
 /**
  * Extended Express Request with authenticated user info.
@@ -6,13 +6,6 @@ import { Request, Response, NextFunction } from 'express';
 export interface AuthenticatedRequest extends Request {
   userId: string;
   userEmail: string;
-}
-
-/**
- * Type guard to check if a request has been authenticated.
- */
-export function isAuthenticated(req: Request): req is AuthenticatedRequest {
-  return 'userId' in req && typeof (req as AuthenticatedRequest).userId === 'string';
 }
 
 /**
@@ -33,28 +26,3 @@ export interface ApiResponse<T = unknown> {
     totalPages?: number;
   };
 }
-
-/**
- * Pagination query parameters.
- */
-export interface PaginationParams {
-  page: number;
-  pageSize: number;
-}
-
-/**
- * Date range filter.
- */
-export interface DateRangeFilter {
-  startDate: Date;
-  endDate: Date;
-}
-
-/**
- * Controller handler type — async Express handler that can throw.
- */
-export type AsyncHandler = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => Promise<void>;

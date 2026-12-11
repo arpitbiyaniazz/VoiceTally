@@ -1,7 +1,7 @@
 /* ─── Analytics Page Styling ───────────────────────────────────────────── */
 
 .analytics-page {
-  padding-bottom: 80px;
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + var(--space-lg));
 }
 
 .analytics-header-controls {
@@ -203,7 +203,7 @@
 /* ─── 2-Column Donuts Layout ──────────────────────────────────────────── */
 .analytics-donuts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
   gap: var(--space-md);
 }
 
@@ -239,8 +239,9 @@
 
 .donut-svg-wrapper {
   position: relative;
-  width: 260px;
-  height: 260px;
+  width: min(260px, 100%);
+  height: auto;
+  aspect-ratio: 1;
   flex-shrink: 0;
   margin: 0 auto;
 }
@@ -310,6 +311,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
   overflow: hidden;
 }
 
@@ -464,6 +467,64 @@
 @media (max-width: 900px) {
   .simulator-body-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Narrow desktop: 2x2 KPI cards instead of 3 + 1 orphan */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .analytics-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .analytics-header-controls {
+    width: 100%;
+  }
+
+  .analytics-header-controls .btn,
+  .analytics-header-controls .select {
+    flex: 1 1 auto;
+  }
+
+  .analytics-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-section-card,
+  .donut-chart-card,
+  .runway-simulator-card {
+    padding: var(--space-md);
+  }
+
+  .kpi-value {
+    font-size: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .sankey-floating-tooltip {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    justify-content: space-between;
+  }
+
+  .donut-chart-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .donut-legend-list {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .donut-legend-item {
+    gap: var(--space-sm);
+  }
+
+  .legend-item-name {
+    max-width: none;
   }
 }
 
