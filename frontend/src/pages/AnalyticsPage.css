@@ -470,8 +470,8 @@
   }
 }
 
-/* Narrow desktop: 2x2 KPI cards instead of 3 + 1 orphan */
-@media (min-width: 901px) and (max-width: 1180px) {
+/* Tablet and narrow desktop: 2x2 KPI cards instead of 3 + 1 orphan */
+@media (max-width: 1279px) {
   .analytics-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -659,7 +659,6 @@ a:hover {
 .page,
 .page-container {
   width: 100%;
-  min-width: 0;
   padding: var(--space-xl);
   max-width: 1400px;
   margin: 0 auto;
@@ -880,13 +879,10 @@ a:hover {
   :root {
     --sidebar-width: 232px;
   }
+}
 
-  .page,
-  .page-container {
-    padding: var(--space-lg);
-  }
-
-  /* Narrower desktop: tighter table cells so more columns fit */
+/* Narrow desktop: tighter table cells so wide tables fit */
+@media (min-width: 901px) and (max-width: 1279px) {
   .data-table {
     font-size: 0.82rem;
   }
@@ -904,7 +900,6 @@ a:hover {
 
   .page,
   .page-container {
-    width: 100%;
     padding: var(--space-md);
     padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + var(--space-lg));
   }

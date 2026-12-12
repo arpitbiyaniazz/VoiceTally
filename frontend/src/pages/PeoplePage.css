@@ -19,24 +19,24 @@
 
 /* Column fixed percentage widths */
 .people-col-name {
-  width: 28%;
+  width: 26%;
 }
 
 .people-col-label {
-  width: 18%;
+  width: 16%;
 }
 
 .people-col-phone {
-  width: 18%;
+  width: 17%;
 }
 
 .people-col-balance {
-  width: 18%;
+  width: 17%;
   text-align: right;
 }
 
 .people-col-status {
-  width: 18%;
+  width: 24%;
 }
 
 /* Ensure filter pills have consistent, stable widths */

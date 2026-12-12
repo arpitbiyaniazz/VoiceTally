@@ -218,8 +218,16 @@
 /* 4 KPI Metric Cards */
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-md);
+}
+
+/* Narrow desktop: 2x2 cards instead of 3 + 1 orphan */
+@media (max-width: 1279px) {
+  .quick-actions-grid,
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .dashboard-card {
