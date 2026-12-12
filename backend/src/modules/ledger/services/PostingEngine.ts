@@ -1,6 +1,5 @@
 import { Decimal } from '@prisma/client/runtime/library';
 import { UnbalancedEntryError, ValidationError } from '../../../core/errors/index.js';
-import type { VoucherType } from '@prisma/client';
 import type { JournalLineInput } from '../models/JournalEntryModel.js';
 
 // ─── Voucher Input Types ──────────────────────────────────────────────────

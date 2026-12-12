@@ -163,3 +163,17 @@
   color: var(--color-accent);
   font-weight: 700;
 }
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .auth-title {
+    font-size: var(--text-2xl);
+  }
+
+  .auth-form {
+    padding: var(--space-lg);
+  }
+}

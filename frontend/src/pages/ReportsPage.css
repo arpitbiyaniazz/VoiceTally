@@ -243,6 +243,67 @@
   }
 }
 
+/* Narrow desktop: wrap the report tabs instead of clipping the last one */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .reports-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .statement-formal-table {
+    min-width: 620px;
+  }
+
+  .statement-formal-table th,
+  .statement-formal-table td {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .reports-header-actions {
+    width: 100%;
+  }
+
+  .reports-header-actions .btn,
+  .statement-view-toggle {
+    flex: 1 1 auto;
+  }
+
+  .reports-filter-bar {
+    padding: var(--space-md);
+  }
+
+  .filter-group {
+    min-width: 100%;
+  }
+
+  .report-column {
+    padding: var(--space-md);
+  }
+
+  .column-header {
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .amount-header {
+    font-size: var(--text-base);
+  }
+
+  .pnl-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .equation-text {
+    font-size: var(--text-sm);
+    overflow-wrap: anywhere;
+  }
+}
+
 /* ─── Header View Toggle & Print Controls ────────────────────────────────── */
 .reports-header-actions {
   display: flex;
@@ -291,7 +352,8 @@
   border-radius: var(--radius-lg);
   border: 1px solid #cbd5e1;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin-bottom: var(--space-xl);
   color: #0f172a;
 }

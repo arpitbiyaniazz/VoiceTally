@@ -6,10 +6,28 @@
 
 .app-main {
   flex: 1;
+  min-width: 0;
   margin-left: var(--sidebar-width);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* Tablet range: the desktop sidebar returns, so give the page more room */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .sidebar-brand {
+    padding: var(--space-md) var(--space-sm);
+    gap: var(--space-sm);
+  }
+
+  .sidebar-link {
+    padding: 10px;
+    gap: var(--space-sm);
+  }
+
+  .sidebar-nav {
+    padding: var(--space-sm) var(--space-xs);
+  }
 }
 
 /* Desktop Voice Floating Button Container */
@@ -63,12 +81,13 @@
   top: 0;
   left: 0;
   right: 0;
-  height: var(--topbar-height);
+  width: 100%;
+  height: calc(var(--topbar-height) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--space-md) 0;
   background: var(--color-glass-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--color-border);
-  padding: 0 var(--space-md);
   align-items: center;
   justify-content: space-between;
   z-index: 40;
@@ -142,14 +161,14 @@
   bottom: 0;
   left: 0;
   right: 0;
-  height: var(--bottom-nav-height);
+  width: 100%;
+  height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
   background: var(--color-bg-secondary);
   border-top: 1px solid var(--color-border);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   z-index: 45;
-  padding: 0 var(--space-xs);
-  display: none;
+  padding: 0 var(--space-xs) env(safe-area-inset-bottom);
   align-items: center;
   justify-content: space-around;
   box-shadow: var(--shadow-sm), 0 -4px 16px rgba(0, 0, 0, 0.06);
@@ -216,12 +235,20 @@
 }
 
 @media (max-width: 900px) {
+  /* Stack the mobile top bar above the page instead of beside it */
+  .app-layout {
+    flex-direction: column;
+  }
+
   .app-main {
     margin-left: 0;
+    min-height: 0;
+    width: 100%;
   }
 
   .mobile-topbar {
     display: flex;
+    flex-shrink: 0;
   }
 
   .mobile-bottom-nav {
@@ -230,5 +257,27 @@
 
   .desktop-voice-fab {
     display: none;
+  }
+
+  .mobile-nav-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-brand-title {
+    font-size: var(--text-sm);
+  }
+
+  .mobile-topbar-actions {
+    gap: var(--space-xs);
+  }
+
+  .mobile-voice-trigger {
+    width: 34px;
+    height: 34px;
   }
 }
